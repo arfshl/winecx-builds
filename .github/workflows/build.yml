@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-winecx-${{ github.repository }}
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   build:
     name: Build WineCX (${{ matrix.build_type }})
