@@ -1,5 +1,5 @@
 name: Build WineCX
-run-name: "WineCX ${{ inputs.winecx_version }} [queued-serial]"
+run-name: "Build WineCX ${{ inputs.winecx_version }}"
 
 on:
   workflow_dispatch:
