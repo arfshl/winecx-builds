@@ -1,4 +1,5 @@
 name: Build WineCX
+run-name: "WineCX ${{ inputs.winecx_version }} [queued-serial]"
 
 on:
   workflow_dispatch:
@@ -113,9 +114,9 @@ jobs:
         id: archive
         run: |
           ARCHIVE="winecx-crossover-${WINECX_VERSION}-${{ matrix.build_type }}.tar.xz"
-          mkdir -p $GITHUB_WORKSPACE/dist
+          mkdir -p "$GITHUB_WORKSPACE/dist"
           tar -cJf "$GITHUB_WORKSPACE/dist/$ARCHIVE" -C "$GITHUB_WORKSPACE/winecx" .
-          cd $GITHUB_WORKSPACE/dist
+          cd "$GITHUB_WORKSPACE/dist"
           sha256sum "$ARCHIVE" > "$ARCHIVE.sha256sum"
           md5sum "$ARCHIVE" > "$ARCHIVE.md5sum"
 
